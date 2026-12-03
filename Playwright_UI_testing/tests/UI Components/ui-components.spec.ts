@@ -121,5 +121,25 @@ test('web tabels', async ({ page })=> {
     //2 get row by  a specific column value
     const tableRowById = page.getByRole('row').filter({has: page.getByRole('cell').nth(1).getByText('10')})
     await tableRowById.locator('.nb-edit').click()
+    await page.locator('tbody').getByPlaceholder('E-mail').fill("test@email.com")
+    await page.locator('tbody').locator('.nb-checkmark').click() 
+    await expect(tableRowById.locator('td').nth(5)).toHaveText('test@email.com')
+
+    //3 loop through table row
+    const ages = ["20","30","40","150"]
+
+    for (let age of ages){
+        await page.getByPlaceholder('Age').fill(age)
+
+        if(age === "150"){
+            await expect(page.locator('tbody')).toContainText('No data found')
+        } else {
+            await expect(page.locator('tbody tr').first().locator("td").last()).toHaveText(age)
+            const allTableRows =await page.locator('tbody tr').all()
+            for (let row of allTableRows){
+                await expect(row.locator("td").last()).toHaveText(age)
+            }
+        }    
+    }
 
 })
