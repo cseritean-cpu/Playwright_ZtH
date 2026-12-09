@@ -26,7 +26,7 @@ test.describe("My first test suite", () => {
 
 test.describe("My second test suite", () => {
     test.beforeEach(async ({ page }) => {
-        await page.getByText("Charts").click()
+        await page.getByText("Forms").click()
 
     })
 

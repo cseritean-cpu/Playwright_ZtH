@@ -61,8 +61,9 @@ test('Lists and dropdowns', async ({ page }) => {
     //custom dropdowns
     await page.locator('.form-group', {hasText: 'Position:'}).locator('nb-select').click()
     //option1
-    //await page.getByRole('list').getByText('bottom-end').click()
+    await page.getByRole('list').getByText('top-left').click()
     //option2
+    await page.locator('.form-group', {hasText: 'Position:'}).locator('nb-select').click()
     await page.locator("nb-option", {hasText: "bottom-end"}).click()
     await expect(page.locator('.form-group', {hasText: 'Position:'}).locator('nb-select')).toHaveText("bottom-end")
 
@@ -96,9 +97,7 @@ test('dialog box', async ({page}) => {
         dialog.accept()
     })
 
-    //await page.locator('tr', {hasText: 'mdo@gmail.com'}).locator('.nb-trash').click()
-    //await expect(page.locator('tr', {hasText: 'mdo@gmail.com'})).not.toBeVisible()
-
+    
     const itemlist = await page.getByRole("row").allTextContents()
     console.log(itemlist)
     for (const item in itemlist){
