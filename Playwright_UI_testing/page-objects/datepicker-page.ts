@@ -1,4 +1,5 @@
 import { expect, Page } from "@playwright/test";
+import { step } from '../helpers/test-step-decorator';
 
 export class DatepickerPage {
     private readonly page: Page
@@ -8,7 +9,7 @@ export class DatepickerPage {
 
     }
 
-
+    @step
     async selectCommonDatepickerDateFromToday(daysFromToday: number = 0) {
 
         const calendarInputField = this.page.getByPlaceholder('Form Picker')
@@ -16,7 +17,7 @@ export class DatepickerPage {
         const expectedDate = await this.selectDateInTheCalendarCalendar(daysFromToday)
         await expect(calendarInputField).toHaveValue(expectedDate)
     }
-
+    @step
     async selectDatepickerWithRangeFromToday(daysFromTodayStart: number, daysFromTodayEnd: number) {
         const calendarInputField = this.page.getByPlaceholder('Range Picker')
         await calendarInputField.click()

@@ -1,4 +1,5 @@
-import {Page} from '@playwright/test';
+import { Page } from '@playwright/test';
+import { step } from '../helpers/test-step-decorator';
 
 export class FormLayoutsPage {
     private readonly page: Page
@@ -13,12 +14,13 @@ export class FormLayoutsPage {
      * @param password - The password to fill in the form
      * @param optionText - The text of the option to select
      */
+    @step
     async submitUsingTheGridForm(email: string, password: string, optionText: string) {
-        const usingTheGridForm = this.page.locator("nb-card", {hasText: 'Using the Grid'})
-        await usingTheGridForm.getByRole('textbox', {name: 'Email'}).fill(email)
-        await usingTheGridForm.getByRole('textbox', {name: 'Password'}).fill(password)
-        await usingTheGridForm.getByLabel(optionText).check({force:true})
-        await usingTheGridForm.getByRole('button', {name: 'Sign in'}).click()
+        const usingTheGridForm = this.page.locator("nb-card", { hasText: 'Using the Grid' })
+        await usingTheGridForm.getByRole('textbox', { name: 'Email' }).fill(email)
+        await usingTheGridForm.getByRole('textbox', { name: 'Password' }).fill(password)
+        await usingTheGridForm.getByLabel(optionText).check({ force: true })
+        await usingTheGridForm.getByRole('button', { name: 'Sign in' }).click()
     }
 
     /**
@@ -27,14 +29,15 @@ export class FormLayoutsPage {
      * @param email - The email to fill in the form
      * @param rememberMe - Whether to check the "Remember me" checkbox
      */
+    @step
     async submitInlineForm(fullName: string, email: string, rememberMe: boolean) {
-        const inlineForm = this.page.locator("nb-card", {hasText: 'Inline form'})
-        await inlineForm.getByRole('textbox', {name: 'Jane Doe'}).fill(fullName)
-        await inlineForm.getByRole('textbox', {name: 'Email'}).fill(email)
+        const inlineForm = this.page.locator("nb-card", { hasText: 'Inline form' })
+        await inlineForm.getByRole('textbox', { name: 'Jane Doe' }).fill(fullName)
+        await inlineForm.getByRole('textbox', { name: 'Email' }).fill(email)
         if (rememberMe) {
-            await inlineForm.getByRole('checkbox').check({force:true})
+            await inlineForm.getByRole('checkbox').check({ force: true })
         }
-        await inlineForm.getByRole('button', {name: 'Submit'}).click()
+        await inlineForm.getByRole('button', { name: 'Submit' }).click()
     }
 
 }

@@ -1,46 +1,40 @@
 import { Locator, Page } from '@playwright/test';
+import { step } from '../helpers/test-step-decorator';
 
 export class NavigationPage {
     private readonly page: Page;
-    readonly formLayoutsMenu: Locator
-    readonly datePickerMenu: Locator
-    readonly smartTableMenu: Locator
-    readonly toastrMenu: Locator
-    readonly tooltipMenu: Locator
+
 
 
     constructor(page: Page) {
         this.page = page;
-        this.formLayoutsMenu = page.getByText('Form Layouts');
-        this.datePickerMenu = page.getByText('Datepicker');
-        this.smartTableMenu = page.getByText('Smart Table');
-        this.toastrMenu = page.getByText('Toastr');
-        this.tooltipMenu = page.getByText('Tooltip');
-    }
 
+    }
+    @step
     async formLayoutsPage() {
         await this.selectGroupMenuItem('Forms');
-        await this.formLayoutsMenu.click();
+        await this.page.getByText('Form Layouts').click();
     }
-
+    @step
     async datepickerPage() {
         await this.selectGroupMenuItem('Forms');
-        await this.datePickerMenu.click();
+        await this.page.getByText('Datepicker').click();
     }
 
+    @step
     async smartTablePage() {
         await this.selectGroupMenuItem('Tables & Data');
-        await this.smartTableMenu.click();
+        await this.page.getByText('Smart Table').click();
     }
-
+    @step
     async toastrPage() {
         await this.selectGroupMenuItem('Modal & Overlays');
-        await this.toastrMenu.click();
+        await this.page.getByText('Toastr').click();
     }
-
+    @step
     async tooltipPage() {
         await this.selectGroupMenuItem('Modal & Overlays');
-        await this.tooltipMenu.click();
+        await this.page.getByText('Tooltip').click();
     }
 
     // Expands a sidebar group only if it is collapsed, so repeated calls don't close it
