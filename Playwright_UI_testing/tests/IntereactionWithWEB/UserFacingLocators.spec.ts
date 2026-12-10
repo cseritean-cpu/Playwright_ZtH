@@ -1,4 +1,4 @@
-import {test} from '@playwright/test';
+import { test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
     await page.goto("https://playground.bondaracademy.com")

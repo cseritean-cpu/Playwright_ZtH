@@ -12,7 +12,7 @@ test.describe("My first test suite", () => {
 
 
     test("this is first test", async ({ page }) => {
-        
+
     })
 
     test("this is second test", async ({ page }) => {

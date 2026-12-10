@@ -1,4 +1,4 @@
-import {expect , test} from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
     await page.goto("https://playground.bondaracademy.com")
@@ -9,10 +9,10 @@ test.beforeEach(async ({ page }) => {
 
 test('Assertions', async ({ page }) => {
     //Generic assertions
-    const value =5
+    const value = 5
     expect(value).toEqual(5)
 
-    const BasicFormSectionButton= page.locator("nb-card", {hasText: 'Basic form'}).getByRole('button')
+    const BasicFormSectionButton = page.locator("nb-card", { hasText: 'Basic form' }).getByRole('button')
     const submitButtonText = await BasicFormSectionButton.textContent()
     expect(submitButtonText).toEqual("Submit")
 
@@ -25,5 +25,5 @@ test('Assertions', async ({ page }) => {
     await expect.soft(BasicFormSectionButton).toHaveText("Submit")
     await BasicFormSectionButton.click()
 
-    
+
 })

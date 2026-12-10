@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
     await page.goto('https://playground.bondaracademy.com/')
@@ -10,7 +10,7 @@ test('iFrame', async ({ page }) => {
 
     const frameLocator = page.frameLocator('[data-cy="esc-close-iframe"]')
 
-    await frameLocator.getByRole('button', { name: "Open Dialog with esc close"}).click()
+    await frameLocator.getByRole('button', { name: "Open Dialog with esc close" }).click()
 })
 
 test('Drag and Drop', async ({ page }) => {

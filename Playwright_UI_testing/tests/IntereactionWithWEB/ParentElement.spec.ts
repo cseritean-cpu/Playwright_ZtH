@@ -1,4 +1,4 @@
-import {test} from '@playwright/test';
+import { test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
     await page.goto("https://playground.bondaracademy.com")
@@ -8,14 +8,14 @@ test.beforeEach(async ({ page }) => {
 })
 
 test("Locate parent element", async ({ page }) => {
-    await page.locator("nb-card", {hasText: "Using the Grid"}).getByRole("button", {name: "Sign in"}).click()
-    await page.locator("nb-card", {has: page.locator("#inputEmail1")}).getByRole("button").click()
+    await page.locator("nb-card", { hasText: "Using the Grid" }).getByRole("button", { name: "Sign in" }).click()
+    await page.locator("nb-card", { has: page.locator("#inputEmail1") }).getByRole("button").click()
 
-    await page.locator("nb-card").filter({hasText: "Using the Grid"}).getByRole("button").click()
+    await page.locator("nb-card").filter({ hasText: "Using the Grid" }).getByRole("button").click()
 
     await page.locator("nb-card")
-        .filter({has: page.locator("nb-checkbox")})
-        .filter({hasText: 'Sign in'})
+        .filter({ has: page.locator("nb-checkbox") })
+        .filter({ hasText: 'Sign in' })
         .getByLabel('Email')
         .fill('test@example.com')
 
